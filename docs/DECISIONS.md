@@ -2,6 +2,14 @@
 
 Non-obvious choices and their trade-offs, dated, newest section first. Read the relevant entry before changing a mechanism that looks odd. Choices made autonomously under a delegation are recorded here for the user to review; an entry is a record, not a claim that the capability is complete.
 
+## 2026-12-10
+
+| Decision | Reason and trade-off |
+| --- | --- |
+| Window control inspects only the focused window when invoked; undo is bounded and tied to window and process identity. Rescue uses the pointer's display, and undo fits the saved frame into a currently connected display. | This avoids background accessibility queries and lets the user recover from a bad move or unplugged monitor. Cost: no persistent layouts, no fullscreen management, and restoration clamps an originally off-screen position. Apps can still enforce their own window sizes. |
+| Clipboard history samples change count every half-second and retains at most 50 text entries of 64 KiB each in memory, clearing on lock, session deactivation and reload. Sensitive pasteboard markers, secure input and known password-manager foreground apps skip capture. Paste checks the original window and app after the chooser closes. | Recent copies become searchable without a persistent archive. Cost: fast copies between polls can be missed, text must be read before checking its size, and foreground identity plus optional markers cannot prove which app wrote the clipboard or identify every secret. Pause and clear are explicit controls; clear preserves the system clipboard. |
+| Focus sessions use wall-clock deadlines and a temporary menu-bar countdown. Optional keep-awake uses an owned, time-bounded `caffeinate -i` process tied to Hammerspoon's PID. | Sessions account for sleep and release their own assertion on completion, replacement, cancellation or reload without changing shared caffeinate state. Cost: clock adjustments affect the deadline, the display can sleep, and sessions do not survive reload. |
+
 ## 2026-10-26
 
 | Decision | Reason and trade-off |

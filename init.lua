@@ -17,6 +17,11 @@ local expanse = require("expanse")
 local spotify = require("spotify")
 local cheatsheet = require("cheatsheet")
 local leader = require("leader")
+local windows = require("windows")
+local clipboard = require("clipboard")
+local focus = require("focus")
+
+clipboard.start()
 
 local function app(key, name)
     return { key = key, label = name, fn = function() hs.application.launchOrFocus(name) end }
@@ -25,6 +30,30 @@ end
 -- The leader tree: double-tap right Ctrl or right Shift, then press keys.
 -- See leader.setup for the item format.
 leader.setup({
+    { key = "w", label = "Windows", items = {
+        { key = "left", label = "Left half", fn = windows.left },
+        { key = "right", label = "Right half", fn = windows.right },
+        { key = "up", label = "Top half", fn = windows.up },
+        { key = "down", label = "Bottom half", fn = windows.down },
+        { key = "m", label = "Maximize", fn = windows.maximize },
+        { key = "c", label = "Center", fn = windows.center },
+        { key = "n", label = "Next display", fn = windows.nextScreen },
+        { key = "r", label = "Rescue to pointer display", fn = windows.rescue },
+        { key = "u", label = "Undo window move", fn = windows.undo },
+    } },
+    { key = "c", label = "Clipboard", items = {
+        { key = "v", label = "Clipboard history", fn = clipboard.toggle },
+        { key = "p", label = "Pause / resume clipboard history", fn = clipboard.togglePause },
+        { key = "x", label = "Clear clipboard history", fn = clipboard.clear },
+    } },
+    { key = "f", label = "Focus", items = {
+        { key = "2", label = "Focus for 25 minutes", fn = function() focus.start(25) end },
+        { key = "5", label = "Focus for 50 minutes", fn = function() focus.start(50) end },
+        { key = "b", label = "Five-minute break", fn = function() focus.start(5) end },
+        { key = "s", label = "Session status", fn = focus.status },
+        { key = "a", label = "Keep awake during sessions", fn = focus.toggleAwake },
+        { key = "x", label = "Cancel session", fn = focus.cancel },
+    } },
     { key = "e", label = "Expanse", items = {
         { key = "e", label = "Email address", fn = function() expanse.paste("email") end },
         { key = "n", label = "Name", fn = function() expanse.paste("name") end },
@@ -69,3 +98,5 @@ leader.setup({
 -- Global hotkeys, listed in the leader's help alongside the tree.
 hotkeys.bind(hotkeys.hyper, "k", "New note in Personal › Intake", function() capture.prompt("Personal") end)
 hotkeys.bind(hotkeys.hyper, "b", "New note in Books › Intake", function() capture.prompt("Books") end)
+
+hotkeys.bind(hotkeys.hyper, "v", "Clipboard history", clipboard.toggle)
