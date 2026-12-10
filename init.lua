@@ -27,6 +27,7 @@ end
 leader.setup({
     { key = "e", label = "Expanse", items = {
         { key = "e", label = "Email address", fn = function() expanse.paste("email") end },
+        { key = "n", label = "Name", fn = function() expanse.paste("name") end },
     } },
     { key = "o", label = "Overlays", items = {
         { key = "c", label = "Clock", fn = function() spoon.AClock:toggleShow() end },
