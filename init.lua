@@ -18,10 +18,10 @@ local spotify = require("spotify")
 local cheatsheet = require("cheatsheet")
 local leader = require("leader")
 local windows = require("windows")
-local clipboard = require("clipboard")
-local focus = require("focus")
+-- local clipboard = require("clipboard")
+-- local focus = require("focus")
 
-clipboard.start()
+-- clipboard.start()
 
 local function app(key, name)
     return { key = key, label = name, fn = function() hs.application.launchOrFocus(name) end }
@@ -41,7 +41,7 @@ leader.setup({
         { key = "r", label = "Rescue to pointer display", fn = windows.rescue },
         { key = "u", label = "Undo window move", fn = windows.undo },
     } },
-    { key = "c", label = "Clipboard", items = {
+--[[    { key = "c", label = "Clipboard", items = {
         { key = "v", label = "Clipboard history", fn = clipboard.toggle },
         { key = "p", label = "Pause / resume clipboard history", fn = clipboard.togglePause },
         { key = "x", label = "Clear clipboard history", fn = clipboard.clear },
@@ -53,7 +53,7 @@ leader.setup({
         { key = "s", label = "Session status", fn = focus.status },
         { key = "a", label = "Keep awake during sessions", fn = focus.toggleAwake },
         { key = "x", label = "Cancel session", fn = focus.cancel },
-    } },
+    } }, --]]
     { key = "e", label = "Expanse", items = {
         { key = "e", label = "Email address", fn = function() expanse.paste("email") end },
         { key = "n", label = "Name", fn = function() expanse.paste("name") end },
@@ -99,4 +99,4 @@ leader.setup({
 hotkeys.bind(hotkeys.hyper, "k", "New note in Personal › Intake", function() capture.prompt("Personal") end)
 hotkeys.bind(hotkeys.hyper, "b", "New note in Books › Intake", function() capture.prompt("Books") end)
 
-hotkeys.bind(hotkeys.hyper, "v", "Clipboard history", clipboard.toggle)
+-- hotkeys.bind(hotkeys.hyper, "v", "Clipboard history", clipboard.toggle)
