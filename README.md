@@ -23,7 +23,7 @@ Press `?` for help or Esc to cancel.
 | Double-tap, then A, C / V / O / D | Focus or launch Chrome / Vivaldi / Obsidian / Discord |
 | Double-tap, then A, T / S / B / W / M | Focus or launch Todoist / Signal / Bitwarden / WhatsApp / Spotify |
 | Double-tap, then S, Space | Spotify play / pause |
-| Double-tap, then S, L | Like the current Spotify song (one-time authorization below) |
+| Double-tap, then S, L | Like the current Spotify song (authorization below) |
 | Double-tap, then S, / | Spotify now-playing notification |
 | Double-tap, then S, N / P | Next / previous Spotify track |
 | Double-tap, then S, Left / Right | Rewind / forward 10 seconds, bounded by the current track |
@@ -106,15 +106,43 @@ a different window or app has focus when lookup finishes.
 
 Playback controls use the running Spotify desktop app; `S`, then `O` opens it. They run in the background and report failures without taking focus. The leader closes after each action, as it does for the other groups. F14 and keypad `/` still show the existing now-playing notification.
 
-Liking uses the `spotify-cli` package already installed in `~/.venv/3.12`, through `scripts/spotify-like.py`. This is separate from the `spotify` command installed by Homebrew. Authorize library changes once:
+The like shortcut uses the default standalone Python environment and
+[Spotipy](https://spotipy.readthedocs.io/). Playback controls need only
+the running desktop app. The Homebrew `spotify` command is independent.
 
-```bash
-~/.venv/3.12/bin/spotify auth login
-```
+1. Install the helper dependency in the default environment and check
+   its dependencies. This leaves the desktop app and its settings alone.
 
-Keep your existing permissions selected and enable **Modify user library and followed artists/users.** Complete the browser authorization. It grants `user-library-modify`, which is required to save a song. A missing login or permission produces an alert pointing here; playback controls do not need this login.
+   ```bash
+   uv pip install --python ~/.venv/default/bin/python 'spotipy==2.26.1'
+   uv pip check --python ~/.venv/default/bin/python
+   ```
 
-`S`, then `L` saves the desktop app's captured song to Liked Songs, even if playback changes while the request is in flight. Saving an already-liked song leaves it liked. Local files, podcasts, and ads are not supported. The helper reuses the CLI's credentials and token refresh; it never starts login itself or displays tokens. Requests have an eight-second socket timeout and the background process has a 30-second deadline. On a timeout or network failure, check Liked Songs before retrying because a save might already have reached Spotify.
+2. In the [Spotify developer dashboard](https://developer.spotify.com/dashboard),
+   select or create your Web API app. Spotify requires a
+   [Premium account](https://developer.spotify.com/documentation/web-api/concepts/apps)
+   for Web API access. Register the exact redirect URI
+   `http://127.0.0.1:8765/callback` and save the settings.
+3. Run the following command in Terminal. Enter the app's **Client ID**
+   at the prompt. The PKCE flow uses no client secret. Approve library
+   changes in the browser and wait for Terminal to confirm the login.
+   This step opens a temporary listener on your Mac's loopback interface.
+   It does not save a track.
+
+   ```bash
+   ~/.venv/default/bin/python -IB ~/.hammerspoon/scripts/spotify-like.py --login
+   ```
+
+The helper requests only `user-library-modify`. It keeps the app ID and
+tokens in `~/.local/state/hammerspoon/spotify.json`. Keep this private
+file out of Git. Repeat login if authorization expires or is revoked.
+
+Double-tap right Shift, then press `S`, `L` to save the desktop player's
+current track to Liked Songs. Repeating the shortcut leaves it saved.
+Local files and podcasts are unsupported. The shortcut can refresh
+existing authorization but never initiates login. Requests have an
+eight-second timeout and Hammerspoon stops the helper after 30 seconds.
+If it times out, check Liked Songs before retrying.
 
 ### Working on it
 
