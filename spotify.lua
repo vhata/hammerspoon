@@ -82,7 +82,7 @@ hotkeys.bind({}, "pad/", "Spotify now playing", M.nowPlaying)
 -- commands share one slot so a slow command cannot be overtaken by another;
 -- liking uses its own slot so a network request does not block playback.
 local pending = {}
-local PYTHON = os.getenv("HOME") .. "/.venv/3.12/bin/python"
+local PYTHON = os.getenv("HOME") .. "/.venv/default/bin/python"
 local LIKE_HELPER = hs.configdir .. "/scripts/spotify-like.py"
 
 local function run(slot, executable, args, timeout, callback)
@@ -180,13 +180,17 @@ function M.like()
             hs.alert.show("Spotify: only catalogue songs can be liked")
             return
         end
-        run("like", PYTHON, {LIKE_HELPER, uri}, 30, function(code)
+        if not hs.fs.attributes(PYTHON) then
+            hs.alert.show("Spotify: missing ~/.venv/default/bin/python (see README → Spotify likes)", 6)
+            return
+        end
+        run("like", PYTHON, {"-IB", LIKE_HELPER, uri}, 30, function(code)
             if code == 0 then
                 hs.alert.show("Spotify: song saved to Liked Songs")
             elseif code == 3 then
                 hs.alert.show("Spotify: authorize library changes (see README → Spotify likes)", 6)
             elseif code == 4 then
-                hs.alert.show("Spotify: spotify-cli is missing from ~/.venv/3.12 (see README)", 6)
+                hs.alert.show("Spotify: install Spotipy in ~/.venv/default (see README → Spotify likes)", 6)
             else
                 hs.alert.show("Spotify: couldn't confirm the like; check your connection and Liked Songs", 6)
             end
