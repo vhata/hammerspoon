@@ -3,9 +3,6 @@
 -- the help shows exactly the global keys that work right now.
 local M = {}
 
--- Caps Lock, which Karabiner-Elements turns into all four modifiers.
-M.hyper = {"cmd", "alt", "ctrl", "shift"}
-
 -- { mods, key, label, hotkey } for every hotkey M.bind registered. Holding
 -- the hotkey here also keeps it from being garbage-collected.
 local bound = {}
@@ -18,17 +15,13 @@ local KEY_NAMES = {
     left = "←", right = "→", up = "↑", down = "↓",
 }
 
--- How a combination is written in the help: "Hyper K", "⌘⌥E", "Keypad /".
+-- How a combination is written in the help: "⌥⌘E", "Keypad /".
 function M.display(mods, key)
     local has = {}
     for _, m in ipairs(mods) do has[m] = true end
     local prefix = ""
-    if has.ctrl and has.alt and has.shift and has.cmd then
-        prefix = "Hyper "
-    else
-        for _, m in ipairs(ORDER) do
-            if has[m] then prefix = prefix .. SYMBOLS[m] end
-        end
+    for _, m in ipairs(ORDER) do
+        if has[m] then prefix = prefix .. SYMBOLS[m] end
     end
     local name = KEY_NAMES[key]
         or (key:match("^pad.") and "Keypad " .. key:sub(4))

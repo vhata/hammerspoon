@@ -71,7 +71,7 @@ local function render(tree, builtins, trigger)
         h2 kbd { font-size: 12px; text-transform: none; }
     </style></head><body>
     <h1>Hammerspoon keys</h1>
-    <p>]] .. esc(trigger) .. [[ to open the leader, then press the keys in a group. Keys under Without the leader work anywhere.</p>
+    <p>]] .. esc(trigger) .. [[ to open the leader, then press an action key or choose a group. Keys under Without the leader work anywhere.</p>
     <div id="content">]] .. table.concat(sections) .. [[</div>
     </body></html>]]
 end

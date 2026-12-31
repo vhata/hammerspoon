@@ -4,9 +4,17 @@ For use with [Hammerspoon](https://www.hammerspoon.org/). Clone to `~/.hammerspo
 
 ### Bindings
 
+Double-tap **right Shift** on either keyboard, then press the keys in
+sequence. Right Ctrl also works. Each step has a one-second timeout.
+Press `?` for help or Esc to cancel.
+
 | Keys | Action |
 | --- | --- |
-| Double-tap right Ctrl or right Shift, then ? | Overlay listing every leader key and the global hotkeys bound through `hotkeys.lua`, generated from what actually bound |
+| Double-tap, then ? | Overlay listing every leader key and the global hotkeys bound through `hotkeys.lua`, generated from what actually bound |
+| Double-tap, then K | New note in the Personal vault's `Intake/` folder. Type a line and press Return to save or Esc to cancel |
+| Double-tap, then B | New note in the Books vault's `Intake/` folder |
+| Double-tap, then E, P | Open the Expanse picker and copy the selection to the clipboard |
+| Double-tap, then E, N | Paste the `name` expansion into the focused app |
 | Double-tap, then E, E | Paste the `email` expansion from Expanse into the focused app |
 | Double-tap, then O, C | Toggle the floating clock |
 | Double-tap, then O, L | Toggle the floating calendar, open on the current month (Left and Right change month, Up and Down change year, R returns to today, Esc closes; any other key or a click closes it and goes through to the app) |
@@ -26,22 +34,15 @@ For use with [Hammerspoon](https://www.hammerspoon.org/). Clone to `~/.hammerspo
 | Double-tap, then W, Left / Right / Up / Down | Tile the focused window into the corresponding half of its display |
 | Double-tap, then W, M / C / N | Maximize / center / move the focused window to the next display |
 | Double-tap, then W, R / U | Rescue the focused window to the pointer's display / undo its last move |
-| Hyper+V or double-tap, then C, V | Search recent text clipboard history and paste a selection |
-| Double-tap, then C, P / X | Pause or resume clipboard recording / clear the history |
-| Double-tap, then F, 2 / 5 / B | Start a 25-minute focus session / 50-minute session / five-minute break |
-| Double-tap, then F, S / A / X | Show session status / toggle keeping awake during sessions / cancel |
-| Hyper+K | Type a line; it becomes a new note in the Personal vault's `Intake/` folder, as `~/bin/intake` makes. Press again or Esc to cancel |
-| Hyper+B | The same, in the Books vault's `Intake/` folder |
-| Hyper+E | Text-expansion picker; copies the selection to the clipboard (needs `~/bin/expanse`) |
 | F14 or keypad / | Spotify now-playing notification |
 
-Hyper is Ctrl+Alt+Shift+Cmd, which Karabiner-Elements maps Caps Lock to. Global hotkeys are bound through `hotkeys.bind` in `hotkeys.lua` so that the help overlay lists them.
+Global hotkeys are bound through `hotkeys.bind` in `hotkeys.lua` so that the help overlay lists them.
 
 The config reloads automatically a second after the last change to a `.lua` or `.json` file under `~/.hammerspoon`. Changes under `.git/` or other hidden directories, and inside nested checkouts such as worktrees, are ignored.
 
 ### Window control
 
-Double-tap right Ctrl or right Shift, then `W` and an arrow to give the
+Double-tap right Shift or right Ctrl, then `W` and an arrow to give the
 focused window half a display. `W`, `M` maximizes within the usable display
 area, and `W`, `C` gives it a centered reading size. `W`, `N` moves it to the
 next display. These actions leave menu bars and the Dock available.
@@ -55,7 +56,8 @@ windows are left alone; apps may impose their own minimum window sizes.
 
 ### Clipboard history
 
-Hyper+V opens a searchable list of recent text copies. Select an entry and
+Clipboard history is disabled in `init.lua`. When enabled, double-tap right Shift
+then press `C`, `V` to search recent text copies. Select an entry and
 press Return to paste plain text into the window you came from. Escape
 cancels. The selected text stays on the clipboard. Use `C`, `P` to pause or
 resume recording and `C`, `X` to forget recorded entries.
@@ -73,8 +75,9 @@ sensitive text from other apps, and clear the history afterward if needed.
 
 ### Focus sessions
 
-Use `F`, `2` for 25 minutes, `F`, `5` for 50 minutes, or `F`, `B` for a
-five-minute break. A quiet menu-bar countdown keeps the deadline visible;
+Focus sessions are disabled in `init.lua`. When enabled, use `F`, `2` for
+25 minutes, `F`, `5` for 50 minutes, or `F`, `B` for a five-minute break.
+A quiet menu-bar countdown keeps the deadline visible;
 its menu also provides session controls. Starting another session replaces
 the current one. Completion sends one notification without switching apps.
 `F`, `S` shows the current status and `F`, `X` cancels.
@@ -87,10 +90,10 @@ preference reset on config reload.
 
 ### Expanse shortcuts
 
-Double-tap right Ctrl or right Shift, then `E`, `E` to fetch the named
+Double-tap right Shift or right Ctrl, then `E`, `E` to fetch the named
 `email` expansion from `~/bin/expanse` and paste it with Cmd+V. The text
-stays on the clipboard. Hyper+E opens the existing picker and copies its
-selection without pasting.
+stays on the clipboard. Use `E`, `N` for the `name` expansion or `E`, `P`
+to open the picker and copy a selection without pasting.
 
 Add more single-letter shortcuts in the `Expanse` group in `init.lua`,
 using `expanse.paste("name")` with an existing Expanse name. The leader's
