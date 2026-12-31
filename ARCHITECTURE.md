@@ -8,14 +8,14 @@ What the configuration is now and the invariants reviews check.
 - `reload.lua`: watches `~/.hammerspoon` and reloads one second after the last change to a `.lua` or `.json` file, ignoring hidden directories (`.git`, `.worktrees`) and nested checkouts.
 - `leader.lua`: double-tap right Ctrl or right Shift opens the leader. `leader.setup(tree)` takes the whole key tree as one table of actions and nested groups, builds one `hs.hotkey.modal` per group, and gives each layer one second to receive a key. This is the shared interface the other modules hang off.
 - `leaderhelp.lua`: the overlay behind `?` in any leader layer. It renders the items `leader.setup` actually bound and the global hotkeys from `hotkeys.list()`, so the help cannot drift from the keys.
-- `hotkeys.lua`: `hotkeys.bind(mods, key, label, fn)` binds a global hotkey and records it only if it registered; `hotkeys.list()` returns the recorded hotkeys that are live, by checking them against `hs.hotkey.getHotkeys()`. `hotkeys.hyper` is the four-modifier Hyper chord.
+- `hotkeys.lua`: `hotkeys.bind(mods, key, label, fn)` binds a global hotkey and records it only if it registered; `hotkeys.list()` returns the recorded hotkeys that are live, by checking them against `hs.hotkey.getHotkeys()`.
 - `windows.lua`: on-demand tiling, centering, display moves and pointer-display rescue for the focused standard window, with bounded per-window undo held in memory. It never installs a window filter.
-- `clipboard.lua`: bounded memory-only text history, sampled by pasteboard change count; excludes sensitive types and sources. A retained chooser searches history and pastes only after checking the original focus target. `init.lua` starts recording and binds Hyper+V and leader `c` controls.
-- `focus.lua`: deadline-based sessions with a temporary menu-bar countdown, completion notification and optional owned keep-awake. `init.lua` declares leader `f` controls.
-- `capture.lua`: `capture.prompt(vault)` opens a one-line chooser and turns the text into a new note in that vault's `Intake/` folder through an `obsidian://new` URL, named as `~/bin/intake` names its notes. `init.lua` binds Hyper+K (Personal) and Hyper+B (Books).
+- `clipboard.lua`: bounded memory-only text history, sampled by pasteboard change count; excludes sensitive types and sources. A retained chooser searches history and pastes only after checking the original focus target. Clipboard history and its leader group are disabled in `init.lua`.
+- `focus.lua`: deadline-based sessions with a temporary menu-bar countdown, completion notification and optional owned keep-awake. Focus sessions and their leader group are disabled in `init.lua`.
+- `capture.lua`: `capture.prompt(vault)` opens a one-line chooser and turns the text into a new note in that vault's `Intake/` folder through an `obsidian://new` URL, named as `~/bin/intake` names its notes. `init.lua` binds the top-level leader keys `k` (Personal) and `b` (Books).
 - `overlay.lua`: a centred borderless webview that Escape dismisses; `overlay.new()` returns one with its own `toggle(build)`.
 - `cheatsheet.lua`: renders `~/.config/nvim/CHEATSHEET.md` in an `overlay.lua` webview using the vendored `marked.min.js`.
-- `expanse.lua`: Hyper+E chooser over the external `~/bin/expanse` text-expansion tool; the chosen expansion goes to the clipboard. Exports `paste(name)` for leader `e` shortcuts: a background lookup with a three-second paste deadline, followed by Cmd+V if the original window and app have focus at completion. Both paths share expansion parsing.
+- `expanse.lua`: leader `e p` calls `pick()` to open a chooser over the external `~/bin/expanse` text-expansion tool; the chosen expansion goes to the clipboard. Exports `paste(name)` for leader `e` shortcuts: a background lookup with a three-second paste deadline, followed by Cmd+V if the original window and app have focus at completion. Both paths share expansion parsing.
 - `spotify.lua`: exports the Spotify actions for leader `s`; F14 and keypad `/` also show its now-playing notification with album art, or without it if the art has not loaded within three seconds. New playback controls run AppleScript through bounded `hs.task` processes. A separate task slot saves a captured track URI through `scripts/spotify-like.py`, using the existing Python 3.12 `spotify-cli` login.
 - `Spoons/FloatCalendar.spoon`: the user's own month calendar overlay.
 - `Spoons/AClock.spoon`, `Spoons/Emojis.spoon`: vendored upstream spoons. `Emojis` carries two local changes: removal of its window filter and a 15-row chooser (see `docs/DECISIONS.md`).
@@ -28,7 +28,6 @@ What the configuration is now and the invariants reviews check.
 - External command the config shells out to: `~/bin/expanse` (`dump` and `get -- <short>`). It lives outside this repository.
 - `~/.config/nvim/CHEATSHEET.md`, owned by the user's Neovim config.
 - The Obsidian vaults named `Personal` and `Books`, opened by name through `obsidian://new`. The note naming copies `~/bin/intake` (`Intake/YYYY-MM-DD HHMMSS`); the two are separate code.
-- Hyper comes from Karabiner-Elements mapping Caps Lock to Ctrl+Alt+Shift+Cmd, outside this repository.
 
 ## Invariants
 

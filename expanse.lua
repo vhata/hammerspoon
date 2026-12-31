@@ -1,4 +1,3 @@
-local hotkeys = require("hotkeys")
 local M = {}
 
 local PASTE_TIMEOUT = 3
@@ -146,13 +145,18 @@ local function get_expanses()
     return choices
 end
 
-local function pick_expanse()
-    local chooser = hs.chooser.new(callback)
-    chooser:searchSubText(true)
-    chooser:choices(get_expanses())
-    chooser:show()
-end
+-- Keep the chooser alive after the leader closes. Refresh the list on
+-- each invocation so edits to the expansion file show up immediately.
+local picker
 
-hotkeys.bind(hotkeys.hyper, "e", "Text-expansion picker", pick_expanse)
+function M.pick()
+    if not picker then
+        picker = hs.chooser.new(callback)
+        picker:searchSubText(true)
+    end
+    picker:query("")
+    picker:choices(get_expanses())
+    picker:show()
+end
 
 return M

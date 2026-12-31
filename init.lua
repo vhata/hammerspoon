@@ -11,7 +11,6 @@ end
 hs.loadSpoon("AClock")
 hs.loadSpoon("Emojis")
 hs.loadSpoon("FloatCalendar")
-local hotkeys = require("hotkeys")
 local capture = require("capture")
 local expanse = require("expanse")
 local spotify = require("spotify")
@@ -27,9 +26,11 @@ local function app(key, name)
     return { key = key, label = name, fn = function() hs.application.launchOrFocus(name) end }
 end
 
--- The leader tree: double-tap right Ctrl or right Shift, then press keys.
+-- The leader tree: double-tap right Shift or right Ctrl, then press keys.
 -- See leader.setup for the item format.
 leader.setup({
+    { key = "k", label = "New note in Personal › Intake", fn = function() capture.prompt("Personal") end },
+    { key = "b", label = "New note in Books › Intake", fn = function() capture.prompt("Books") end },
     { key = "w", label = "Windows", items = {
         { key = "left", label = "Left half", fn = windows.left },
         { key = "right", label = "Right half", fn = windows.right },
@@ -55,6 +56,7 @@ leader.setup({
         { key = "x", label = "Cancel session", fn = focus.cancel },
     } }, --]]
     { key = "e", label = "Expanse", items = {
+        { key = "p", label = "Text-expansion picker", fn = expanse.pick },
         { key = "e", label = "Email address", fn = function() expanse.paste("email") end },
         { key = "n", label = "Name", fn = function() expanse.paste("name") end },
     } },
@@ -94,9 +96,3 @@ leader.setup({
         app("m", "Spotify"),
     } },
 })
-
--- Global hotkeys, listed in the leader's help alongside the tree.
-hotkeys.bind(hotkeys.hyper, "k", "New note in Personal › Intake", function() capture.prompt("Personal") end)
-hotkeys.bind(hotkeys.hyper, "b", "New note in Books › Intake", function() capture.prompt("Books") end)
-
--- hotkeys.bind(hotkeys.hyper, "v", "Clipboard history", clipboard.toggle)

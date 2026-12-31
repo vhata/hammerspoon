@@ -1,4 +1,4 @@
--- Double-tap right Ctrl (external keyboard) or right Shift (laptop), then
+-- Double-tap right Shift or right Ctrl on either keyboard, then
 -- press keys to walk the tree passed to M.setup. Each group in the tree is
 -- its own hs.hotkey.modal: pressing a group's key swaps to that group's
 -- modal and restarts the timeout; pressing an action's key closes the

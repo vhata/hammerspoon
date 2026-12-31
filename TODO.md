@@ -14,7 +14,7 @@ Ordinary follow-ups and bugs found during other work live here. Whole-codebase r
 
 ### Unprioritized
 
-- [MODULES] `capture-url-handler` — **Expose quick capture as a `hammerspoon://capture` URL, so a Stream Deck button, a Shortcut or a shell can open the Intake or Books prompt.** Hyper+K and Hyper+B reach it only from the keyboard; a URL handler makes the same code callable from anything that can open a URL.
+- [MODULES] `capture-url-handler` — **Expose quick capture as a `hammerspoon://capture` URL, so a Stream Deck button, a Shortcut or a shell can open the Intake or Books prompt.** Leader `k` and `b` reach it only from the keyboard. A URL handler makes the same code callable from anything that can open a URL.
   - Source: user request after the global-shortcut survey, 2026-10-17
   - Starting point: `hs.urlevent.bind("capture", function(_, params) ... end)` calling `capture.prompt(params.vault)`, rejecting an unknown vault with an alert. Decide whether a `text` parameter should create the note directly with no prompt. Stream Deck's Website action can open the URL in the background; `open -g "hammerspoon://capture?vault=Books"` works from a shell. Decide whether the menu-bar Intake shortcut is then replaced or left as it is.
   - Related: `capture-menubar`
