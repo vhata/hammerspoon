@@ -27,8 +27,10 @@ local function newPrompt(vault)
     p.chooser = hs.chooser.new(function(choice)
         if not choice then return end
         local url = M.noteURL(vault, choice.note, os.time())
-        if not hs.urlevent.openURL(url) then
-            print("capture: could not open " .. url)
+        -- Both the URL and an error from openURL can contain the note.
+        local ok, opened = pcall(hs.urlevent.openURL, url)
+        if not ok or not opened then
+            print("capture: could not open Obsidian")
             hs.alert.show("Could not open Obsidian for the " .. vault .. " note")
         end
     end)
